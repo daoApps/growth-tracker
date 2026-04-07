@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 160 84% 39%;
+    --radius: 0.75rem;
+
+    /* Semantic growth colors */
+    --emerald: 160 84% 39%;
+    --emerald-foreground: 0 0% 100%;
+    --emerald-muted: 160 40% 92%;
+    --amber: 38 92% 50%;
+    --amber-foreground: 0 0% 100%;
+    --amber-muted: 38 40% 92%;
+    --purple: 263 70% 58%;
+    --purple-foreground: 0 0% 100%;
+    --purple-muted: 263 40% 93%;
+
+    --surface: 220 20% 97%;
+    --surface-elevated: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 224 40% 7%;
+    --foreground: 213 31% 91%;
+    --card: 224 40% 10%;
+    --card-foreground: 213 31% 91%;
+    --popover: 224 40% 10%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 30% 14%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 224 30% 14%;
+    --muted-foreground: 218 11% 55%;
+    --accent: 224 30% 16%;
+    --accent-foreground: 213 31% 91%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 20% 16%;
+    --input: 224 20% 16%;
+    --ring: 160 84% 39%;
+
+    /* Semantic growth colors - dark */
+    --emerald: 160 72% 46%;
+    --emerald-foreground: 0 0% 100%;
+    --emerald-muted: 160 40% 14%;
+    --amber: 38 92% 56%;
+    --amber-foreground: 0 0% 100%;
+    --amber-muted: 38 40% 14%;
+    --purple: 263 70% 64%;
+    --purple-foreground: 0 0% 100%;
+    --purple-muted: 263 30% 16%;
+
+    --surface: 224 35% 9%;
+    --surface-elevated: 224 35% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+
+  /* Gradient utilities */
+  .gradient-emerald {
+    background: linear-gradient(135deg, hsl(var(--emerald)), hsl(160 84% 52%));
+  }
+
+  .gradient-amber {
+    background: linear-gradient(135deg, hsl(var(--amber)), hsl(38 92% 62%));
+  }
+
+  .gradient-purple {
+    background: linear-gradient(135deg, hsl(var(--purple)), hsl(263 70% 72%));
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(180 60% 50%));
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(224 40% 7%), hsl(224 40% 12%), hsl(224 30% 8%));
+  }
+
+  .gradient-card-glow {
+    background: radial-gradient(ellipse at top, hsl(var(--emerald) / 0.08), transparent 60%);
+  }
+
+  /* Shadow utilities */
+  .shadow-emerald {
+    box-shadow: 0 8px 32px -8px hsl(var(--emerald) / 0.3);
+  }
+
+  .shadow-amber {
+    box-shadow: 0 8px 32px -8px hsl(var(--amber) / 0.3);
+  }
+
+  .shadow-purple {
+    box-shadow: 0 8px 32px -8px hsl(var(--purple) / 0.3);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 1px 2px hsl(var(--background) / 0.05), 0 4px 16px -2px hsl(var(--background) / 0.1);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px -8px hsl(var(--emerald) / 0.2);
+  }
+
+  /* Transition utility */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Stagger animation delays */
+  .stagger-1 {
+    animation-delay: 0.05s;
+  }
+
+  .stagger-2 {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-3 {
+    animation-delay: 0.15s;
+  }
+
+  .stagger-4 {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-5 {
+    animation-delay: 0.25s;
+  }
+
+  .stagger-6 {
+    animation-delay: 0.3s;
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
